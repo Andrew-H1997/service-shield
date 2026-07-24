@@ -58,7 +58,6 @@ export default function CustomerProfile() {
         <Link href="/" style={{ color: '#fff', fontSize: 18, fontWeight: 500, textDecoration: 'none' }}>Service Shield</Link>
         <Link href="/dashboard" style={{ color: 'rgba(255,255,255,0.85)', fontSize: 14, textDecoration: 'none' }}>Dashboard</Link>
       </nav>
-
       <div style={{ maxWidth: 720, margin: '2rem auto', padding: '0 1rem' }}>
         <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 12, padding: '1.5rem', marginBottom: '1.5rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -72,7 +71,6 @@ export default function CustomerProfile() {
             </button>
           </div>
         </div>
-
         {showForm && (
           <form onSubmit={submitReview} style={{ background: '#fff', border: '2px solid #1a4fa0', borderRadius: 12, padding: '1.5rem', marginBottom: '1.5rem' }}>
             <h3 style={{ marginBottom: '1rem', fontWeight: 500 }}>Leave a review</h3>
@@ -95,6 +93,13 @@ export default function CustomerProfile() {
             </button>
           </form>
         )}
-
         {reviews.length === 0 ? (
-          <div style={{ background: '#fff',
+          <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 12, padding: '2rem', textAlign: 'center' }}>
+            <p style={{ fontSize: 15, color: '#6b7280' }}>No reviews yet for this customer. Be the first to leave one!</p>
+          </div>
+        ) : reviews.map(r => (
+          <div key={r.id} style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 12, padding: '1.25rem 1.5rem', marginBottom: '1rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+              <div>
+                <p style={{ fontSize: 15, fontWeight: 500 }}>{r.businesses?.business_name}</p>
+                <p style={{ fontSize: 12, color: '#6b7280'
