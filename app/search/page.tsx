@@ -1,10 +1,10 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '../../lib/supabaseClient'
 
-export default function Search() {
+function SearchResults() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const q = searchParams.get('q') || ''
@@ -86,5 +86,13 @@ export default function Search() {
         )}
       </div>
     </div>
+  )
+}
+
+export default function Search() {
+  return (
+    <Suspense fallback={<p style={{ padding: '2rem' }}>Loading...</p>}>
+      <SearchResults />
+    </Suspense>
   )
 }
