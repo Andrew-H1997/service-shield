@@ -47,7 +47,7 @@ export default function Auth() {
   }
 
   const label: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 5 }
-  const inp: React.CSSProperties = { width: '100%', border: '1px solid #d1d5db', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', marginBottom: 16, color: '#111' }
+  const inp: React.CSSProperties = { width: '100%', border: '1px solid #d1d5db', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', marginBottom: 16, color: '#000' }
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh' }}>
@@ -67,7 +67,7 @@ export default function Auth() {
           {error && <div style={{ background: '#fee2e2', border: '1px solid #fca5a5', borderRadius: 8, padding: '10px 14px', color: '#991b1b', fontSize: 13, marginBottom: '1rem' }}>{error}</div>}
           {tab === 'signup' ? (
             <form onSubmit={handleSignup} style={{ background: '#fff', padding: '2rem', borderRadius: 12, border: '1px solid #e5e7eb' }}>
-              <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: '1.5rem', color: '#111' }}>Create your free account</h3>
+              <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: '1.5rem', color: '#000' }}>Create your free account</h3>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <div>
                   <label style={label}>First name</label>
@@ -99,7 +99,7 @@ export default function Auth() {
             </form>
           ) : (
             <form onSubmit={handleLogin} style={{ background: '#fff', padding: '2rem', borderRadius: 12, border: '1px solid #e5e7eb' }}>
-              <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: '1.5rem', color: '#111' }}>Welcome back</h3>
+              <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: '1.5rem', color: '#000' }}>Welcome back</h3>
               <label style={label}>Email address</label>
               <input style={inp} type="email" placeholder="jane@example.com" value={email} onChange={e => setEmail(e.target.value)} required />
               <label style={label}>Password</label>
