@@ -33,3 +33,10 @@ input::placeholder, textarea::placeholder {
   color: #6b7280 !important;
   opacity: 1;
 }
+
+@media (min-width: 1280px) {
+  body { zoom: 1.15; }
+}
+@media (min-width: 1700px) {
+  body { zoom: 1.3; }
+}
